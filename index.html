@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歷史解碼：洪秀全的最後告白</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700;900&display=swap');
+
+        :root {
+            --taiping-yellow: #F1C40F;
+            --royal-yellow: #D4AC0D;
+            --blood-red: #C0392B;
+            --dark-red: #7B241C;
+            --bg-color: #FDF5E6; 
+            --text-dark: #2C3E50;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(241, 196, 15, 0.5);
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #34495E 0%, #7B241C 100%);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            line-height: 1.7;
+            background-attachment: fixed;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 80%, rgba(192, 57, 43, 0.25) 0%, transparent 70%);
+            animation: firePulse 6s infinite alternate;
+        }
+        @keyframes firePulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* 數值系統浮動列 */
+        .status-bar-container {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--taiping-yellow);
+            border-radius: 30px;
+            padding: 12px 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            gap: 30px;
+            z-index: 1000;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--text-dark);
+        }
+        .stat-box { display: flex; align-items: center; gap: 8px; position: relative; }
+        .stat-val { color: var(--blood-red); min-width: 35px; text-align: right; display: inline-block; transition: color 0.3s; }
+        .stat-change {
+            position: fixed;
+            font-weight: 900;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 1001;
+            animation: floatUpFade 1.2s forwards;
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+        }
+        @keyframes floatUpFade {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            50% { transform: translateY(-25px) scale(1.2); opacity: 0.9; }
+            100% { transform: translateY(-50px) scale(1); opacity: 0; }
+        }
+        .danger-pulse { animation: dangerPulse 1s infinite; }
+        @keyframes dangerPulse {
+            0% { color: var(--blood-red); }
+            50% { color: #E74C3C; text-shadow: 0 0 10px red; }
+            100% { color: var(--blood-red); }
+        }
+        .max-pulse { animation: maxPulse 1.5s infinite; color: #27AE60; }
+        @keyframes maxPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); text-shadow: 0 0 10px #2ECC71; }
+            100% { transform: scale(1); }
+        }
+
+        /* 彈出視窗 Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none; justify-content: center; align-items: center;
+            z-index: 2000;
+            opacity: 0; transition: opacity 0.5s ease;
+        }
+        .modal-content {
+            background: #fff;
+            width: 90%; max-width: 600px;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-overlay.show .modal-content { transform: scale(1); }
+        .modal-title { font-size: 2rem; margin-bottom: 15px; font-weight: 900; }
+        .modal-body { font-size: 1.15rem; color: #34495E; margin-bottom: 25px; line-height: 1.6; text-align: left; }
+        .modal-btn {
+            background: var(--taiping-yellow); color: var(--text-dark);
+            border: none; padding: 12px 30px; font-size: 1.1rem; font-weight: bold;
+            border-radius: 30px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        .modal-btn:hover { background: var(--royal-yellow); transform: translateY(-2px); }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 100px 20px 40px 20px; 
+        }
+
+        header { text-align: center; margin-bottom: 40px; animation: fadeInUp 1.5s ease; color: white; }
+        h1 { font-size: 2.8rem; color: var(--taiping-yellow); text-shadow: 2px 2px 4px var(--dark-red); margin-bottom: 10px; font-weight: 900; }
+        p.subtitle { font-size: 1.2rem; color: #EAECEE; }
+
+        .story-card {
+            background: var(--glass-bg); backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border); border-radius: 20px;
+            padding: 35px; margin-bottom: 40px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            transform: translateY(40px); opacity: 0; display: none;
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .story-card.visible { display: block; transform: translateY(0); opacity: 1; }
+
+        .chapter-title { font-size: 1.8rem; border-left: 6px solid var(--blood-red); padding-left: 15px; margin-bottom: 25px; color: var(--dark-red); }
+        .pov-box {
+            background: rgba(241, 196, 15, 0.15); border-radius: 12px; padding: 25px; margin-bottom: 30px;
+            border-top: 3px solid var(--blood-red); border-bottom: 3px solid var(--blood-red); font-size: 1.15rem; color: #4A2311;
+        }
+        .pov-box::before { content: "👁️ 我的親身體會："; display: block; font-weight: bold; color: var(--blood-red); margin-bottom: 15px; font-size: 1.25rem; }
+
+        .question-block { background: rgba(255, 255, 255, 0.6); border: 1px solid #D5D8DC; border-radius: 10px; padding: 20px; margin-bottom: 25px; }
+        .action-prompt { font-weight: bold; color: var(--text-dark); font-size: 1.1rem; margin-bottom: 15px; }
+        .action-prompt::before { content: "💡 思考題："; color: #2874A6; margin-right: 8px; }
+
+        .options-container { display: flex; flex-direction: column; gap: 12px; }
+        .option-btn {
+            background: white; border: 2px solid #BDC3C7; border-radius: 8px; padding: 12px 20px;
+            font-size: 1.05rem; cursor: pointer; text-align: left; transition: all 0.3s ease;
+            font-family: 'Noto Sans TC', sans-serif; color: var(--text-dark); line-height: 1.4;
+        }
+        .option-btn:hover:not(:disabled) { border-color: #3498DB; background: #EBF5FB; transform: translateX(5px); }
+        .option-btn.correct { background: #EAFAF1; border-color: #27AE60; color: #145A32; font-weight: bold; }
+        .option-btn.wrong { background: #FDEDEC; border-color: #E74C3C; color: #943126; animation: shake 0.5s; }
+
+        .mini-exp { display: none; margin-top: 15px; padding: 10px 15px; background: #EAFAF1; border-left: 4px solid #27AE60; border-radius: 5px; font-size: 1rem; color: #145A32; animation: fadeIn 0.5s ease; }
+        .mini-exp.negative-impact { background: #FEF9E7; border-left: 4px solid #F39C12; color: #9C640C; }
+
+        .continue-btn {
+            display: none; margin-top: 30px; padding: 15px 30px; background: var(--blood-red); color: white;
+            border: none; border-radius: 30px; font-size: 1.2rem; font-weight: bold; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(192, 57, 43, 0.4); transition: all 0.3s; text-align: center; width: 100%;
+        }
+        .continue-btn:hover { background: var(--dark-red); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(192, 57, 43, 0.6); }
+        .highlight { font-weight: bold; color: #C0392B; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="status-bar-container">
+        <div class="stat-box">❤️ 民心: <span class="stat-val" id="stat-morale">40</span></div>
+        <div class="stat-box">⚔️ 軍力: <span class="stat-val" id="stat-military">40</span></div>
+    </div>
+
+    <div class="modal-overlay" id="event-modal">
+        <div class="modal-content">
+            <h2 class="modal-title" id="modal-title">標題</h2>
+            <div class="modal-body" id="modal-body">內容</div>
+            <button class="modal-btn" onclick="closeModal()">我明白了</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>歷史沉浸之旅：我是洪秀全</h1>
+            <p class="subtitle">化身太平天國領袖，你的決定將即時影響天國的「民心」與「軍力」！</p>
+        </header>
+
+        <div class="story-card visible" id="chapter1">
+            <h2 class="chapter-title">第一章：趕考路上的哀嚎</h2>
+            <div class="pov-box">
+                我叫洪秀全，正走在前往廣州的路上。<br><br>
+                一位老農流著淚對我說：「自從朝廷打輸了那場跟洋人的仗，官府收的稅就越來越重！洋人的貨物倒進來，把白銀都吸走了。我們種田賺『銅錢』，交稅卻要折算成『白銀』！現在白銀越來越貴，我們就算不吃不喝，也交不起這變相加倍的稅啊！」
+            </div>
+            
+            <div class="question-block">
+                <div class="action-prompt">從老農的哭訴中，是什麼事件直接導致了朝廷對百姓「加重賦稅」？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="-10" data-mil="0" onclick="checkQ(this, false, 'c1-q1-exp', 'chapter1', 2)">第一項：朝廷修建大型宮殿</button>
+                    <button class="option-btn" data-morale="+15" data-mil="0" onclick="checkQ(this, true, 'c1-q1-exp', 'chapter1', 2)">第二項：鴉片戰爭戰敗，需要支付巨額賠款</button>
+                </div>
+                <div class="mini-exp" id="c1-q1-exp">正確！了解民生疾苦（民心 +15）。戰敗賠款是清廷橫徵暴斂的直接原因。</div>
+            </div>
+
+            <div class="question-block">
+                <div class="action-prompt">老農提到的「白銀越來越貴，銅錢貶值」現象，在歷史上稱為什麼？這對農民有何影響？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="+15" data-mil="0" onclick="checkQ(this, true, 'c1-q2-exp', 'chapter1', 2)">第一項：稱為「銀貴物賤」。這導致農民變相要繳納更多的稅，生計破滅。</button>
+                    <button class="option-btn" data-morale="-10" data-mil="0" onclick="checkQ(this, false, 'c1-q2-exp', 'chapter1', 2)">第二項：稱為「通貨膨脹」。這讓農民種田賺的錢變得更有價值。</button>
+                </div>
+                <div class="mini-exp" id="c1-q2-exp">正確！看透經濟危機（民心 +15）。「銀貴物賤」是逼使農民走上絕路的根本原因。</div>
+            </div>
+
+            <button class="continue-btn" id="btn-next-chapter1" onclick="nextChapter(this, 'chapter2')">進入下一章：迷惘中的神啟 ➔</button>
+        </div>
+
+        <div class="story-card" id="chapter2">
+            <h2 class="chapter-title">第二章：迷惘中的神啟</h2>
+            <div class="pov-box">
+                第四次落榜了……我大病一場。病癒後，我在廣州街頭遇到一位外洋傳教士，獲贈一本《勸世良言》。<br><br>
+                書裡提到至高無上的「神」，還說世人皆是兄弟姐妹。原來我是這位「神」的次子！我決定把這套「人人平等」的思想告訴窮苦農民，組織他們一起反抗！
+            </div>
+            
+            <div class="question-block">
+                <div class="action-prompt">洪秀全閱讀的《勸世良言》，代表他吸收了哪一種外來思想來準備起義？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="+10" data-mil="+10" onclick="checkQ(this, true, 'c2-q1-exp', 'chapter2', 2)">第一項：西方基督教思想</button>
+                    <button class="option-btn" data-morale="-5" data-mil="-5" onclick="checkQ(this, false, 'c2-q1-exp', 'chapter2', 2)">第二項：印度佛教思想</button>
+                </div>
+                <div class="mini-exp" id="c2-q1-exp">正確！洪秀全利用西方宗教思想來發動起義，獲得初步號召力。</div>
+            </div>
+
+            <div class="question-block">
+                <div class="action-prompt">洪秀全利用這種思想，在廣西創立了什麼宗教組織來招募軍隊？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="-10" data-mil="-5" onclick="checkQ(this, false, 'c2-q2-exp', 'chapter2', 2)">第一項：義和團</button>
+                    <button class="option-btn" data-morale="+10" data-mil="+20" onclick="checkQ(this, true, 'c2-q2-exp', 'chapter2', 2)">第二項：拜上帝會</button>
+                </div>
+                <div class="mini-exp" id="c2-q2-exp">正確！成功建立拜上帝會並於金田村起義（軍力大幅提升 +20）。</div>
+            </div>
+
+            <button class="continue-btn" id="btn-next-chapter2" onclick="nextChapter(this, 'chapter3')">進入下一章：新天地的律法 ➔</button>
+        </div>
+
+        <div class="story-card" id="chapter3">
+            <h2 class="chapter-title">第三章：新天地的律法</h2>
+            <div class="pov-box">
+                大軍勢如破竹，我們終於攻下了南京，改名為「天京」！<br><br>
+                我要徹底改變世界！我宣佈所有土地必須按人口絕對平均分配。其次，任何人不得私藏金銀，所有財寶都要上繳歸入國家，由國家統一平均配給！
+            </div>
+            
+            <div class="question-block">
+                <div class="action-prompt">為了實現「有田同耕」的絕對平均主義，太平天國頒布了哪一項法規？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="-10" data-mil="0" onclick="checkQ(this, false, 'c3-q1-exp', 'chapter3', 2)">第一項：均田令</button>
+                    <button class="option-btn" data-morale="+20" data-mil="+5" onclick="checkQ(this, true, 'c3-q1-exp', 'chapter3', 2)">第二項：《天朝田畝制度》</button>
+                </div>
+                <div class="mini-exp" id="c3-q1-exp">正確！這項政策極大地吸引了渴望土地的農民（民心狂飆 +20）。</div>
+            </div>
+
+            <div class="question-block">
+                <div class="action-prompt">要求人民將財產上繳，由國家統一分配的制度稱為什麼？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="+10" data-mil="+15" onclick="checkQ(this, true, 'c3-q2-exp', 'chapter3', 2)">第一項：聖庫制度</button>
+                    <button class="option-btn" data-morale="-5" data-mil="-10" onclick="checkQ(this, false, 'c3-q2-exp', 'chapter3', 2)">第二項：大鍋飯制度</button>
+                </div>
+                <div class="mini-exp" id="c3-q2-exp">正確！「聖庫制度」集中了國家的財富與資源，保障了軍隊補給（軍力 +15）。</div>
+            </div>
+
+            <button class="continue-btn" id="btn-next-chapter3" onclick="nextChapter(this, 'chapter4')">進入下一章：文化的決裂 ➔</button>
+        </div>
+
+        <div class="story-card" id="chapter4">
+            <h2 class="chapter-title">第四章：文化的決裂</h2>
+            <div class="pov-box">
+                在我的天國裡，只能信奉真神！其他的神佛、甚至祖先神主牌都是妖魔！<br><br>
+                我下令砸毀各地的孔廟，不准百姓尊孔祭祖。我以為這樣能淨化人心，沒想到，這卻激怒了全天下的讀書人，湖南的曾國藩更發出檄文誓死要剿滅我們！
+            </div>
+            
+            <div class="question-block">
+                <div class="action-prompt">太平天國的哪一項政策，觸碰了中國傳統社會的底線，引發極大反抗？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="-30" data-mil="-10" onclick="checkQ(this, true, 'c4-q1-exp', 'chapter4', 2)">第一項：禁尊孔祭祖，摧毀儒家思想與孝道文化。</button>
+                    <button class="option-btn" data-morale="-5" data-mil="0" onclick="checkQ(this, false, 'c4-q1-exp', 'chapter4', 2)">第二項：禁止男子留辮子。</button>
+                </div>
+                <div class="mini-exp negative-impact" id="c4-q1-exp">正確！但請注意你的數值！⚠️ 這場文化大清洗讓你被視為異端，徹底失去了天下知識份子的支持（民心暴跌 -30）。</div>
+            </div>
+
+            <div class="question-block">
+                <div class="action-prompt">曾國藩為了保衛傳統文化並鎮壓太平軍，組織了哪一支著名的地方武裝？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="0" data-mil="-5" onclick="checkQ(this, false, 'c4-q2-exp', 'chapter4', 2)">第一項：北洋水師</button>
+                    <button class="option-btn" data-morale="-10" data-mil="-20" onclick="checkQ(this, true, 'c4-q2-exp', 'chapter4', 2)">第二項：湘軍</button>
+                </div>
+                <div class="mini-exp negative-impact" id="c4-q2-exp">正確！⚠️ 曾國藩的湘軍成為了太平軍的死敵，天國軍隊面臨極大威脅（軍力大減 -20）。</div>
+            </div>
+
+            <button class="continue-btn" id="btn-next-chapter4" onclick="nextChapter(this, 'chapter5')">進入下一章：天國的黃昏 ➔</button>
+        </div>
+
+        <div class="story-card" id="chapter5">
+            <h2 class="chapter-title">第五章：天國的黃昏</h2>
+            <div class="pov-box">
+                天京城外，曾國藩的湘軍、連同李鴻章的淮軍和洋人組成的「常勝軍」把我們死死包圍了。<br><br>
+                但真正毀滅天國的是我們自己。定都天京後，我們幾位「王」開始貪圖享樂、大權獨攬，互相猜忌，最終爆發了流血政變。成千上萬的老兄弟死在自己人的屠刀下。元氣大傷，再無力回天……
+            </div>
+            
+            <div class="question-block">
+                <div class="action-prompt">導致太平天國「由盛轉衰」的核心內部致命傷是什麼？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="-5" data-mil="-5" onclick="checkQ(this, false, 'c5-q1-exp', 'chapter5', 2)">第一項：糧食不足導致士兵餓死</button>
+                    <button class="option-btn" data-morale="-30" data-mil="-35" onclick="checkQ(this, true, 'c5-q1-exp', 'chapter5', 2)">第二項：領導層腐敗，爆發爭權奪利的「諸王內訌」（天京事變）</button>
+                </div>
+                <div class="mini-exp negative-impact" id="c5-q1-exp">正確！⚠️ 「天京事變」的自相殘殺，讓天國精銳盡失（民心與軍力雙雙崩潰 -35）。</div>
+            </div>
+
+            <div class="question-block">
+                <div class="action-prompt">在外部勢力方面，除了清朝的湘軍與淮軍外，還有哪股勢力協助鎮壓太平天國？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="0" data-mil="-40" onclick="checkQ(this, true, 'c5-q2-exp', 'chapter5', 2)">第一項：外國勢力（如洋人組成的「常勝軍」）</button>
+                    <button class="option-btn" data-morale="0" data-mil="-5" onclick="checkQ(this, false, 'c5-q2-exp', 'chapter5', 2)">第二項：日本的武士軍隊</button>
+                </div>
+                <div class="mini-exp negative-impact" id="c5-q2-exp">正確！⚠️ 洋人為保護在華利益，形成「中外反動勢力聯合絞殺」，天國面臨滅頂之災。</div>
+            </div>
+
+            <button class="continue-btn" id="btn-next-chapter5" onclick="nextChapter(this, 'chapter6')">進入最終章：靈魂的反思與影響 ➔</button>
+        </div>
+
+        <div class="story-card" id="chapter6">
+            <h2 class="chapter-title">終章：影響與意義</h2>
+            <div class="pov-box">
+                公元 1864 年，我病逝於天京。不久城破，太平天國滅亡。<br><br>
+                我雖然失敗了，但這十四年的抗爭徹底改變了中國！滿清八旗軍不堪一擊，只能依賴漢人官員，這讓漢人掌握了軍政大權；而這些漢官在與我們作戰時，也見識到了洋人武器的厲害。<br><br>
+                聽說幾十年後，廣東出了一個叫孫文的年輕人，他自稱「洪秀全第二」……看來，我的夢想，終究會有人替我實現。
+            </div>
+            
+            <div class="question-block">
+                <div class="action-prompt">太平天國運動對清朝的政治格局造成了什麼深遠的影響？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="+10" data-mil="0" onclick="checkQ(this, true, 'c6-q1-exp', 'chapter6', 3)">第一項：促使「漢人官僚勢力崛起」（如曾國藩、李鴻章），嚴重削弱了清朝的中央集權。</button>
+                    <button class="option-btn" data-morale="0" data-mil="0" onclick="checkQ(this, false, 'c6-q1-exp', 'chapter6', 3)">第二項：促使清朝皇帝立刻宣佈退位。</button>
+                </div>
+                <div class="mini-exp" id="c6-q1-exp">正確！曾國藩、李鴻章等漢臣崛起，為晚清地方割據埋下伏筆。</div>
+            </div>
+
+            <div class="question-block">
+                <div class="action-prompt">為了鎮壓太平軍，漢臣們見識到了洋槍洋炮的威力。這直接促使了他們日後發起哪一場現代化運動？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="0" data-mil="+10" onclick="checkQ(this, true, 'c6-q2-exp', 'chapter6', 3)">第一項：洋務運動（學習西方先進軍事與軍工技術）</button>
+                    <button class="option-btn" data-morale="0" data-mil="0" onclick="checkQ(this, false, 'c6-q2-exp', 'chapter6', 3)">第二項：戊戌變法（學習西方民主政治體制）</button>
+                </div>
+                <div class="mini-exp" id="c6-q2-exp">正確！實戰經驗讓清廷體會到「落後就要挨打」，開啟了洋務運動。</div>
+            </div>
+
+            <div class="question-block">
+                <div class="action-prompt">太平天國反抗清朝統治的精神，最直接啟發了後來哪一位推翻清朝的重要人物？</div>
+                <div class="options-container">
+                    <button class="option-btn" data-morale="0" data-mil="0" onclick="checkQ(this, false, 'c6-q3-exp', 'chapter6', 3)">第一項：袁世凱</button>
+                    <button class="option-btn" data-morale="+20" data-mil="0" onclick="checkQ(this, true, 'c6-q3-exp', 'chapter6', 3)">第二項：孫中山（孫文）</button>
+                </div>
+                <div class="mini-exp" id="c6-q3-exp">正確！孫中山從小聽太平天國故事長大，最終領導辛亥革命推翻清朝。</div>
+            </div>
+
+            <div class="mini-exp" id="final-message" style="display:none; text-align:center; margin-top:30px; font-size:1.2rem; border-color:var(--blood-red);">
+                <h3 style="color:var(--blood-red); margin-top:0;">📜 歷史之旅圓滿結束 📜</h3>
+                恭喜你完成了所有的挑戰！<br>
+                你經歷了太平天國從<span style="color:#27AE60; font-weight:bold;">民心所向</span>到<span style="color:#C0392B; font-weight:bold;">軍力覆滅</span>的完整軌跡。<br>
+                你已成功掌握了太平天國的<span class="highlight">背景、建立、政策、失敗原因</span>以及對洋務運動和後世革命的<span class="highlight">深遠影響</span>。
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 初始化數值 (設定為 40，讓增長空間合理)
+        window.playerStats = { morale: 40, military: 40 };
+        window.chapterProgress = {};
+        // 確保重大事件只觸發一次
+        window.eventsTriggered = { moraleMax: false, militaryZero: false };
+
+        // 浮動文字動畫
+        function showFloatText(elementId, change) {
+            if (!change || change == 0) return;
+            const target = document.getElementById(elementId);
+            const rect = target.getBoundingClientRect();
+            const floatEl = document.createElement('div');
+            floatEl.className = 'stat-change';
+            floatEl.innerText = (change > 0 ? '+' : '') + change;
+            floatEl.style.color = change > 0 ? '#27AE60' : '#C0392B';
+            floatEl.style.left = (rect.left + window.scrollX + 15) + 'px';
+            floatEl.style.top = (rect.top + window.scrollY - 10) + 'px';
+            
+            document.body.appendChild(floatEl);
+            setTimeout(() => floatEl.remove(), 1200);
+        }
+
+        // 彈出視窗控制
+        function openModal(title, content, titleColor = 'var(--taiping-yellow)') {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-title').style.color = titleColor;
+            document.getElementById('modal-body').innerHTML = content;
+            const overlay = document.getElementById('event-modal');
+            overlay.style.display = 'flex';
+            setTimeout(() => overlay.classList.add('show'), 10);
+        }
+        function closeModal() {
+            const overlay = document.getElementById('event-modal');
+            overlay.classList.remove('show');
+            setTimeout(() => overlay.style.display = 'none', 500);
+        }
+
+        // 應用數值變化並檢查事件
+        function applyStats(moraleChange, milChange) {
+            let mChange = parseInt(moraleChange) || 0;
+            let cChange = parseInt(milChange) || 0;
+
+            // 限制數值在 0 到 100 之間
+            window.playerStats.morale = Math.max(0, Math.min(100, window.playerStats.morale + mChange));
+            window.playerStats.military = Math.max(0, Math.min(100, window.playerStats.military + cChange));
+
+            const elMorale = document.getElementById('stat-morale');
+            const elMil = document.getElementById('stat-military');
+
+            elMorale.innerText = window.playerStats.morale;
+            elMil.innerText = window.playerStats.military;
+
+            showFloatText('stat-morale', mChange);
+            showFloatText('stat-military', cChange);
+
+            // UI 狀態：低於 20 閃紅燈，滿分閃綠燈
+            if (window.playerStats.morale <= 20) elMorale.classList.add('danger-pulse'); else elMorale.classList.remove('danger-pulse');
+            if (window.playerStats.military <= 20) elMil.classList.add('danger-pulse'); else elMil.classList.remove('danger-pulse');
+            if (window.playerStats.morale === 100) elMorale.classList.add('max-pulse'); else elMorale.classList.remove('max-pulse');
+
+            // 觸發「民心爆滿」事件
+            if (window.playerStats.morale >= 100 && !window.eventsTriggered.moraleMax) {
+                window.eventsTriggered.moraleMax = true;
+                setTimeout(() => {
+                    openModal(
+                        "🌟 民心所向：太平天國的吸引力", 
+                        "<b>你的民心達到了 100！</b><br><br>在清廷腐敗、民不聊生的晚清，太平天國之所以能迅速壯大，正是因為《天朝田畝制度》迎合了農民對土地的極度渴望。<br><br>加上「聖庫制度」和「拜上帝會」描繪了一個人人平等的烏托邦，給了絕望中的窮苦百姓一個美好的希望。這解釋了為什麼他們能在困境中吸引數以百萬計的民眾支持！",
+                        "#27AE60"
+                    );
+                }, 800);
+            }
+
+            // 觸發「軍力歸零」事件
+            if (window.playerStats.military <= 0 && !window.eventsTriggered.militaryZero) {
+                window.eventsTriggered.militaryZero = true;
+                setTimeout(() => {
+                    openModal(
+                        "💀 軍力覆滅：天國的崩潰", 
+                        "<b>你的軍力已降至 0！</b><br><br>天京事變導致自相殘殺、精銳盡失。隨後，曾國藩的「湘軍」、李鴻章的「淮軍」，以及洋人裝備先進武器的「常勝軍」形成了中外聯合絞殺之勢。<br><br>太平天國最終無法抵擋這股龐大的武裝力量，天京陷落，這場轟轟烈烈的農民運動就此以失敗告終。",
+                        "#C0392B"
+                    );
+                }, 800);
+            }
+        }
+
+        function checkQ(buttonElement, isCorrect, expId, chapterId, totalQuestionsInChapter) {
+            const container = buttonElement.parentElement;
+            const buttons = container.querySelectorAll('.option-btn');
+            
+            const moraleChange = buttonElement.getAttribute('data-morale');
+            const milChange = buttonElement.getAttribute('data-mil');
+
+            if (isCorrect) {
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.style.cursor = 'default';
+                });
+                buttonElement.classList.add('correct');
+                
+                applyStats(moraleChange, milChange);
+
+                const expBox = document.getElementById(expId);
+                expBox.style.display = 'block';
+
+                if (!window.chapterProgress[chapterId]) {
+                    window.chapterProgress[chapterId] = 0;
+                }
+                window.chapterProgress[chapterId]++;
+
+                if (window.chapterProgress[chapterId] === totalQuestionsInChapter) {
+                    if (chapterId === 'chapter6') {
+                        document.getElementById('final-message').style.display = 'block';
+                    } else {
+                        document.getElementById('btn-next-' + chapterId).style.display = 'block';
+                    }
+                }
+
+            } else {
+                buttonElement.classList.add('wrong');
+                applyStats(moraleChange, milChange);
+                setTimeout(() => {
+                    buttonElement.classList.remove('wrong');
+                }, 500); 
+            }
+        }
+
+        function nextChapter(btn, nextChapterId) {
+            btn.style.display = 'none';
+            const nextChap = document.getElementById(nextChapterId);
+            if (nextChap) {
+                nextChap.style.display = 'block';
+                setTimeout(() => {
+                    nextChap.classList.add('visible');
+                    nextChap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 50);
+            }
+        }
+    </script>
+</body>
+</html>
